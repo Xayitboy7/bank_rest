@@ -1,0 +1,35 @@
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.1.xsd">
+
+    <changeSet id="1" author="dev">
+        <!-- Тестовый админ -->
+        <insert tableName="users">
+            <column name="id" valueNumeric="1"/>
+            <column name="username" value="admin"/>
+            <column name="password" value="$2a$10$7q0bG/6v1Cq3Y.qkRCDyUO1GZ7kjJQi61L5D4.U0d8Lpt5n9Yh/jK"/> <!-- пароль: admin123 -->
+            <column name="role" value="ADMIN"/>
+        </insert>
+
+        <!-- Тестовый пользователь -->
+        <insert tableName="users">
+            <column name="id" valueNumeric="2"/>
+            <column name="username" value="user1"/>
+            <column name="password" value="$2a$10$1Kk5F5GjlqF0ZZc9y9t3ReX5a6T1q1qHq7EyhQkIqgHjp2b6S6y6e"/> <!-- пароль: user123 -->
+            <column name="role" value="USER"/>
+        </insert>
+
+        <!-- Пример карты для user1 -->
+        <insert tableName="cards">
+            <column name="id" valueNumeric="1"/>
+            <column name="user_id" valueNumeric="2"/>
+            <column name="card_number" value="encrypted_1234567812345678"/>
+            <column name="masked_card_number" value="**** **** **** 5678"/>
+            <column name="expiration_date" valueDate="2026-12-31"/>
+            <column name="status" value="ACTIVE"/>
+            <column name="balance" valueNumeric="1000"/>
+        </insert>
+    </changeSet>
+</databaseChangeLog>

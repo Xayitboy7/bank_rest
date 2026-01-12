@@ -1,0 +1,58 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: bank-rest
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/bank_db
+    username: bank_user
+    password: bank_pass
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update       # validate → update, чтобы Hibernate создавал таблицы при необходимости
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  liquibase:
+    enabled: true
+    change-log: classpath:db/migration/master.xml
+
+  jackson:
+    serialization:
+      WRITE_DATES_AS_TIMESTAMPS: false
+
+# ===============================
+# JWT / Security
+# ===============================
+security:
+  jwt:
+    secret: very-secret-key-change-me-please-1234567890
+    expiration: 3600000        # 1 час (в миллисекундах)
+    refresh-expiration: 86400000 # 1 день
+
+# ===============================
+# Swagger / OpenAPI
+# ===============================
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operationsSorter: method
+    tagsSorter: alpha
+    persistAuthorization: true
+
+# ===============================
+# Logging
+# ===============================
+logging:
+  level:
+    org.springframework.security: INFO
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
